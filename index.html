@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mystery Italian Phrase Puzzle</title>
+</head>
+<body>
+
+<div id="italyPuzzle" style="font-family:Arial; max-width:760px; margin:auto; padding:12px;">
+
+  <h2>Mystery Italian Phrase Puzzle – Interactive</h2>
+
+  <p>
+    Solve each clue. Type your answer, click “Reveal Letter”, and collect all 16 letters.
+    Rearrange the letters to form a famous Italian coastal phrase.
+  </p>
+
+  <table style="width:100%; border-collapse:collapse; margin-top:20px;" id="puzzleTableItaly"></table>
+
+  <button onclick="revealFinalWordItaly()"
+    style="margin-top:20px; padding:10px 20px; background:#1F6F8B; color:white;
+           border:none; border-radius:4px; cursor:pointer;">
+    Reveal Mystery Phrase
+  </button>
+
+  <p id="finalAnswerItaly" style="font-size:18px; margin-top:12px; font-weight:bold;"></p>
+
+  <div id="hintTooltip"
+    style="display:none; margin-top:15px; padding:12px;
+           background:#eef7fb; border-left:4px solid #1F6F8B;">
+    <strong>Hint:</strong><br>
+    Pattern: R - - - - - - / - - / P - - - - -
+  </div>
+
+</div>
+
+<script>
+const shuffledLetters = ["E","I","R","A","N","O","V","P","T","I","E","D","N","E","R","I"];
+
+const cluesItaly = [
+  { clue:"Capital of Liguria.", answer:"GENOVA" },
+  { clue:"Italy’s tallest active volcano.", answer:"ETNA" },
+  { clue:"Italy’s fashion capital.", answer:"MILANO" },
+  { clue:"The Italian word for 'yes'.", answer:"SI" },
+  { clue:"Sea surrounding Italy.", answer:"MEDITERRANEO" },
+  { clue:"Region famous for Parma ham.", answer:"EMILIAROMAGNA" },
+  { clue:"Basil-based green Italian sauce.", answer:"PESTO" },
+  { clue:"The most famous medieval Italian poet (first name).", answer:"DANTE" },
+  { clue:"Buried Roman city near Naples.", answer:"POMPEI" },
+  { clue:"Italian word for bread.", answer:"PANE" },
+  { clue:"Mountain range in northern Italy.", answer:"ALPI" },
+  { clue:"A Cinque Terre village.", answer:"MONTEROSSO" },
+  { clue:"Italian dessert with mascarpone.", answer:"TIRAMISU" },
+  { clue:"Main river of Rome.", answer:"TEVERE" },
+  { clue:"Italy’s shape resembles this type of footwear.", answer:"STIVALE" },
+  { clue:"City known for canals and gondolas.", answer:"VENEZIA" }
+];
+
+const tableItaly = document.getElementById("puzzleTableItaly");
+
+cluesItaly.forEach((item, index) => {
+  const row = document.createElement("tr");
+
+  row.innerHTML = `
+    <td style="padding:6px; width:45%; border-bottom:1px solid #ccc;">
+      <strong>${index + 1}.</strong> ${item.clue}
+    </td>
+
+    <td style="padding:6px; width:25%; border-bottom:1px solid #ccc;">
+      <div style="display:flex; flex-direction:column;">
+        <span style="font-size:11px; color:#666; margin-bottom:2px;">Type here</span>
+        <input id="ansIt${index}" type="text"
+          style="width:95%; padding:6px 8px; font-size:16px;
+                 background:#fff; border:2px solid #1F6F8B;
+                 border-radius:4px; box-sizing:border-box;">
+      </div>
+    </td>
+
+    <td style="padding:6px; width:20%; border-bottom:1px solid #ccc;">
+      <button onclick="revealLetterItaly(${index})"
+        style="padding:6px 12px; background:#1F6F8B; color:white;
+               border:none; border-radius:4px; cursor:pointer;">
+        Reveal Letter
+      </button>
+    </td>
+
+    <td id="letterIt${index}"
+        style="padding:6px; width:10%; border-bottom:1px solid #ccc; font-weight:bold;">
+    </td>
+  `;
+
+  tableItaly.appendChild(row);
+});
+
+function revealLetterItaly(i) {
+  const user = document.getElementById(`ansIt${i}`)
+    .value.trim().toUpperCase().replace(/\s+/g,"");
+
+  document.getElementById(`letterIt${i}`).textContent =
+    user === cluesItaly[i].answer ? shuffledLetters[i] : "✗";
+}
+
+function revealFinalWordItaly() {
+  for (let i = 0; i < cluesItaly.length; i++) {
+    const cell = document.getElementById(`letterIt${i}`).textContent;
+    if (cell === "" || cell === "✗") {
+      document.getElementById("finalAnswerItaly").textContent =
+        "You must solve all the clues first before revealing the mystery phrase!";
+      document.getElementById("hintTooltip").style.display = "none";
+      return;
+    }
+  }
+
+  document.getElementById("finalAnswerItaly").textContent =
+    "Great! You now have all 16 letters. Rearrange them to uncover the mystery phrase.";
+  document.getElementById("hintTooltip").style.display = "block";
+}
+</script>
+
+</body>
+</html>
